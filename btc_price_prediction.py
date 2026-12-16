@@ -5,7 +5,8 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, mean_absolute_error
-
+import streamlit as st
+st.title("Bitcoin Price Prediction")
 
 def main():
     # 1. Fetch historical Bitcoin data
@@ -25,7 +26,7 @@ def main():
     plt.legend()
     plt.grid(True)
     plt.tight_layout()
-    plt.show()
+    st.pyplot(plt)
 
     # 2. Feature Engineering: Moving Averages
     data["MA7"] = data["Close"].rolling(window=7).mean()
@@ -62,8 +63,8 @@ def main():
 
     mse = mean_squared_error(y_test, y_pred)
     mae = mean_absolute_error(y_test, y_pred)
-    print(f"Mean Squared Error (MSE): {mse:.2f}")
-    print(f"Mean Absolute Error (MAE): ${mae:.2f}")
+    st.write(f"Mean Squared Error (MSE): {mse:.2f}")
+    st.write(f"Mean Absolute Error (MAE): ${mae:.2f}")
 
     # Plot Actual vs Predicted Prices on Test Set
     test_dates = data.index[n_steps + len(X_train) :]
