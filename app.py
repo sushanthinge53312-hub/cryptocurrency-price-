@@ -10,7 +10,7 @@ from sklearn.preprocessing import StandardScaler
 from tensorflow import keras
 
 WINDOW = 30
-st.set_page_config(page_title="Crypto Price Predictor", layout="wide")
+st.set_page_config(page_title="Cryptocurrency Price Predictor", layout="wide")
 
 
 @st.cache_data(ttl=3600)
